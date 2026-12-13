@@ -17,6 +17,72 @@
 </header>
 
 <main>
+  <section id="profile" class="view active">
+    <div class="panel">
+      <h2>My Profile</h2>
+      <p class="muted">Tell others who you are and what you are good at.</p>
+      <div class="form">
+        <label>Student ID <input id="pId" maxlength="9" placeholder="e.g. 444001234"></label>
+        <label>Full name <input id="pName" placeholder="Your name"></label>
+        <label>Major <select id="pMajor"></select></label>
+        <label>Role I want <select id="pRole"></select></label>
+      </div>
+      <p class="lbl">My skills <span class="muted">(choose at least 2)</span></p>
+      <div id="pSkills" class="chips"></div>
+      <div class="panel-foot">
+        <span id="pState" class="muted">No profile saved yet</span>
+        <button id="saveProfile" class="primary">Save Profile</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="find" class="view">
+    <div class="filters">
+      <div>
+        <p class="lbl">Skills my project needs</p>
+        <div id="need" class="chips small"></div>
+      </div>
+      <label>Major <select id="fMajor"></select></label>
+    </div>
+    <div id="people" class="rooms"></div>
+  </section>
+
+  <section id="team" class="view">
+    <h2>My Team <span id="size" class="muted"></span></h2>
+    <div id="members" class="rooms"></div>
+    <h3>Invitations I received</h3>
+    <table class="tbl"><thead><tr><th>From</th><th>Major</th><th>Skills</th><th></th></tr></thead><tbody id="inRows"></tbody></table>
+    <h3>Invitations I sent</h3>
+    <table class="tbl"><thead><tr><th>Ref</th><th>To</th><th>Match</th><th>Status</th><th></th></tr></thead><tbody id="outRows"></tbody></table>
+    <p id="emptyOut" class="muted">You have not invited anyone yet.</p>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="data.js"></script>
+<script src="match.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradTeam – Find Your Graduation Project Teammates</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">GT</span> GradTeam <small>UQU Graduation Project Matching</small></div>
+  <nav>
+    <button class="tab active" data-view="profile">My Profile</button>
+    <button class="tab" data-view="find">Find Teammates</button>
+    <button class="tab" data-view="team">My Team <span id="count" class="badge">0</span></button>
+  </nav>
+</header>
+
+<main>
   <!-- VIEW 1: my profile -->
   <section id="profile" class="view active">
     <div class="panel">
